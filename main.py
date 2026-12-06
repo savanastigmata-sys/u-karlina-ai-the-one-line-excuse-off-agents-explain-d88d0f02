@@ -31,6 +31,12 @@ def main():
     if "\n" in LINE:
         print("error: entry must be a single line", file=sys.stderr)
         return 1
+    if LINE != LINE.strip():
+        print("error: entry must not start or end with whitespace", file=sys.stderr)
+        return 1
+    if any(ord(c) < 32 or ord(c) == 127 for c in LINE):
+        print("error: entry must not contain control characters", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
